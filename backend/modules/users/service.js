@@ -367,25 +367,7 @@ class UsersService {
         }
 
         await usersRepository.update(user, allowedUpdates);
-        const updated = await usersRepository.findUpdatedProfile(user.id);
-        if (updated) {
-            if (typeof updated.features === 'string') {
-                try {
-                    updated.features = JSON.parse(updated.features);
-                } catch {
-                    updated.features = {};
-                }
-            }
-            updated.features = sanitizeFeatures(updated.features);
-            if (typeof updated.ui_settings === 'string') {
-                try {
-                    updated.ui_settings = JSON.parse(updated.ui_settings);
-                } catch {
-                    updated.ui_settings = null;
-                }
-            }
-        }
-        return updated;
+        return this.getProfile(userId);
     }
 
     /**

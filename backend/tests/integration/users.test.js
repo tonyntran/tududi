@@ -99,6 +99,44 @@ describe('Users Routes', () => {
             );
         });
 
+        it.each([
+            ['true when the user has a password', true],
+            ['false when the user has no password', false],
+        ])('returns has_password %s', async (_label, hasPassword) => {
+            if (!hasPassword) await user.update({ password_digest: null });
+
+            const response = await agent
+                .patch('/api/profile')
+                .send({ timezone: 'UTC' });
+
+            expect(response.status).toBe(200);
+            expect(response.body.has_password).toBe(hasPassword);
+            expect(response.body).not.toHaveProperty('password_digest');
+        });
+
+        it('returns has_password true after setting a first password', async () => {
+            await user.update({ password_digest: null });
+
+            const response = await agent
+                .patch('/api/profile')
+                .send({ newPassword: 'newpassword123' });
+
+            expect(response.status).toBe(200);
+            expect(response.body.has_password).toBe(true);
+            expect(response.body).not.toHaveProperty('password_digest');
+        });
+
+        it('returns the same profile as GET', async () => {
+            const updated = await agent
+                .patch('/api/profile')
+                .send({ first_day_of_week: 0 });
+            const fetched = await agent.get('/api/profile');
+
+            expect(updated.status).toBe(200);
+            expect(updated.body.first_day_of_week).toBe(0);
+            expect(updated.body).toEqual(fetched.body);
+        });
+
         describe('avatar_image', () => {
             it('ignores a client-supplied avatar path', async () => {
                 const response = await agent.patch('/api/profile').send({

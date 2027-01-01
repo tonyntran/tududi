@@ -31,27 +31,6 @@ const PROFILE_ATTRIBUTES = [
     'onboarding_starter',
 ];
 
-const PROFILE_UPDATE_ATTRIBUTES = [
-    'uid',
-    'email',
-    'name',
-    'surname',
-    'appearance',
-    'language',
-    'timezone',
-    'avatar_image',
-    'telegram_bot_token',
-    'telegram_chat_id',
-    'telegram_allowed_users',
-    'task_summary_enabled',
-    'task_summary_frequency',
-    'features',
-    'ui_settings',
-    'notification_preferences',
-    'keyboard_shortcuts',
-    'ai_profile',
-];
-
 class UsersRepository extends BaseRepository {
     constructor() {
         super(User);
@@ -93,15 +72,6 @@ class UsersRepository extends BaseRepository {
     }
 
     /**
-     * Find updated user profile.
-     */
-    async findUpdatedProfile(userId) {
-        return this.model.findByPk(userId, {
-            attributes: PROFILE_UPDATE_ATTRIBUTES,
-        });
-    }
-
-    /**
      * Find all API tokens for a user.
      */
     async findApiTokens(userId) {
@@ -123,4 +93,3 @@ class UsersRepository extends BaseRepository {
 
 module.exports = new UsersRepository();
 module.exports.PROFILE_ATTRIBUTES = PROFILE_ATTRIBUTES;
-module.exports.PROFILE_UPDATE_ATTRIBUTES = PROFILE_UPDATE_ATTRIBUTES;
