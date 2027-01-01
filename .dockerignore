@@ -111,6 +111,7 @@ backend-express/tests/
 **/coverage/
 
 # Backup files
+backups/
 **/*.bak
 **/*.backup
 **/*.orig
