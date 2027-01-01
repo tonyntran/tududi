@@ -25,6 +25,7 @@ uploads/
 
 # Backup files
 backend/backups/
+/backups/
 
 # Docker volumes
 tududi_db/

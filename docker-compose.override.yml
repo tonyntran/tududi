@@ -1,0 +1,30 @@
+# Loaded automatically by `docker compose` on top of docker-compose.yml.
+# Builds the app from this checkout, keeps it on loopback, adds daily dumps.
+# See docs/self-host-fork.md.
+
+services:
+  tududi:
+    image: tududi-fork:local
+    build: .
+    ports: !override
+      - "127.0.0.1:3002:3002"
+
+  backup:
+    image: postgres:16-alpine
+    container_name: tududi-backup
+    user: "${PUID:-1001}:${PGID:-1001}"
+    init: true
+    environment:
+      DATABASE_URL: postgres://${DB_USER:-tududi}:${DB_PASSWORD}@db:5432/${DB_NAME:-tududi}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./scripts/pg-backup.sh:/usr/local/bin/pg-backup.sh:ro
+      - ./backups/db:/backups
+    entrypoint:
+      - bash
+      - -c
+      - while true; do pg-backup.sh /backups && sleep 86400 || sleep 300; done
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
