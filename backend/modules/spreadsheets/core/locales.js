@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { withProductName } = require('../../../config/product');
 
 // The app's translation catalogs, read straight from disk: column headers
 // and status labels are matched in every language, so a sheet exported in
@@ -26,7 +27,9 @@ function loadCatalogs() {
     for (const code of fs.readdirSync(dir)) {
         const file = path.join(dir, code, 'translation.json');
         try {
-            catalogs[code] = JSON.parse(fs.readFileSync(file, 'utf8'));
+            catalogs[code] = withProductName(
+                JSON.parse(fs.readFileSync(file, 'utf8'))
+            );
         } catch {
             // A language without a readable catalog just adds no labels.
         }

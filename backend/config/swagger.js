@@ -1,5 +1,6 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 const path = require('path');
+const { PRODUCT_NAME } = require('./product');
 
 const API_VERSION = process.env.API_VERSION || 'v1';
 const API_BASE_PATH = `/api/${API_VERSION}`;
@@ -8,9 +9,9 @@ const options = {
     definition: {
         openapi: '3.0.0',
         info: {
-            title: 'Tududi API',
+            title: `${PRODUCT_NAME} API`,
             version: '1.0.0',
-            description: 'REST API for Tududi task management application',
+            description: `REST API for the ${PRODUCT_NAME} task management application`,
             contact: {
                 name: 'Tududi',
                 url: 'https://github.com/chrisvel/tududi',

@@ -71,7 +71,7 @@ export const showPomodoroNotification = async (title: string, body: string) => {
         body,
         tag: 'tududi-pomodoro',
         requireInteraction: true,
-        icon: getAssetPath('icon-logo.png'),
+        icon: getAssetPath('icon-logo.png?v=2'),
         data: { url: window.location.pathname + window.location.search },
     };
     try {

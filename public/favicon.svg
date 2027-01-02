@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>path{stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.house{fill:#2563eb;stroke:#2563eb}@media(prefers-color-scheme:dark){.house{fill:#7aa5ff;stroke:#7aa5ff}}</style>
+  <mask id="cutout"><path fill="#fff" d="M0 0h64v64H0z"/><path fill="none" stroke="#000" d="m20 37 9 9 16-18"/></mask>
+  <path class="house" mask="url(#cutout)" d="M32 9 55 29V54H9V29Z"/>
+</svg>

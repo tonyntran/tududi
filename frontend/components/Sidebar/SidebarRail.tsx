@@ -11,12 +11,13 @@ import {
     TagIcon,
     UserGroupIcon,
 } from '@heroicons/react/24/outline';
-import { getAssetPath } from '../../config/paths';
 import { useStore } from '../../store/useStore';
 import type { SidebarVisibleSections } from '../Profile/types';
 import type { SidebarSectionId } from '../../utils/sidebarLayout';
 import SidebarNav from './SidebarNav';
 import SidebarPanelIcon from './SidebarPanelIcon';
+import ProductLogo from '../Shared/ProductLogo';
+import { PRODUCT_NAME } from '../../../backend/config/product';
 
 interface SidebarRailProps {
     handleNavClick: (path: string, title: string) => void;
@@ -128,13 +129,9 @@ const SidebarRail: React.FC<SidebarRailProps> = ({
             <Link
                 to="/"
                 className="flex items-center justify-center h-10 w-10 mb-1"
-                aria-label="tududi"
+                aria-label={PRODUCT_NAME}
             >
-                <img
-                    src={getAssetPath('icon-logo.png')}
-                    alt="tududi"
-                    className="h-7 w-7 rounded-md"
-                />
+                <ProductLogo markOnly className="text-xl" />
             </Link>
             <button
                 type="button"

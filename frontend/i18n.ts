@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { getLocalesPath } from './config/paths';
+import { withProductName } from '../backend/config/product';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 
@@ -171,6 +172,23 @@ i18nInstance
                 }
             });
     });
+
+// Translations arrive through several fetches (here, App, ProfileSettings);
+// all of them end in the store, so the product name is put in there. Kept
+// keys: the upstream credit, its tour video, and hosted-only pages.
+const UPSTREAM_KEYS = [
+    'about',
+    'blog',
+    'subscription',
+    'onboarding.starter.welcomeTitle',
+    'onboarding.starter.videoTitle',
+];
+i18n.store.on('added', (lng: string, ns: string) => {
+    i18n.store.data[lng][ns] = withProductName(
+        i18n.store.data[lng][ns],
+        UPSTREAM_KEYS
+    );
+});
 
 i18n.on('initialized', () => {});
 i18n.on('loaded', () => {});

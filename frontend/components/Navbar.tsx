@@ -17,7 +17,7 @@ import UniversalSearch from './UniversalSearch/UniversalSearch';
 import SidebarPanelIcon from './Sidebar/SidebarPanelIcon';
 import NotificationsDropdown from './Notifications/NotificationsDropdown';
 import FocusChip from './Focus/FocusChip';
-import { getApiPath, getAssetPath } from '../config/paths';
+import { getApiPath } from '../config/paths';
 import { getFeatureFlags, FeatureFlags } from '../utils/featureFlags';
 import PlanBadge from './Billing/PlanBadge';
 import { setUserTimezone } from '../utils/dateUtils';
@@ -37,6 +37,8 @@ import {
     toggleCapture,
     useCaptureUi,
 } from '../utils/captureUi';
+import ProductLogo from './Shared/ProductLogo';
+import { PRODUCT_NAME } from '../../backend/config/product';
 
 interface NavbarProps {
     isDarkMode: boolean;
@@ -228,14 +230,10 @@ const Navbar: React.FC<NavbarProps> = ({
                             <Link
                                 to="/"
                                 className="sm:hidden flex items-center justify-center h-11 w-11"
-                                aria-label="tududi"
+                                aria-label={PRODUCT_NAME}
                                 data-testid="navbar-logo"
                             >
-                                <img
-                                    src={getAssetPath('icon-logo.png')}
-                                    alt="tududi"
-                                    className="h-7 w-7 rounded-md"
-                                />
+                                <ProductLogo markOnly className="text-xl" />
                             </Link>
                         </>
                     )}

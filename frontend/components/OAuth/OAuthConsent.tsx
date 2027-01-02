@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheckIcon } from '@heroicons/react/24/outline';
-import { getAssetPath } from '../../config/paths';
 import {
     OAuthConsentRequest,
     approveConsentRequest,
@@ -12,19 +11,16 @@ import {
     getConsentRequest,
     rememberConsentPage,
 } from '../../utils/oauthService';
+import ProductLogo from '../Shared/ProductLogo';
 
 interface OAuthConsentProps {
     isSignedIn: boolean;
-    isDarkMode: boolean;
 }
 
 // The page an MCP client (claude.ai, ChatGPT, Cursor) sends the browser to
 // from /oauth/authorize. It asks the signed-in user whether the app may use
 // their tududi; the answer sends the browser back to the app.
-const OAuthConsent: React.FC<OAuthConsentProps> = ({
-    isSignedIn,
-    isDarkMode,
-}) => {
+const OAuthConsent: React.FC<OAuthConsentProps> = ({ isSignedIn }) => {
     const { t } = useTranslation();
     const location = useLocation();
     const [searchParams] = useSearchParams();
@@ -76,13 +72,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
 
     return (
         <div className="bg-gray-100 dark:bg-gray-900 min-h-screen px-4 flex flex-col items-center justify-center">
-            <img
-                src={getAssetPath(
-                    isDarkMode ? 'wide-logo-light.png' : 'wide-logo-dark.png'
-                )}
-                alt="tududi"
-                className="h-9 w-auto mb-8"
-            />
+            <ProductLogo className="text-2xl mb-8" />
             <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
                 {error ? (
                     <p

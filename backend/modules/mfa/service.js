@@ -19,13 +19,14 @@ const { deliver } = require('../../services/emailDeliveryService');
 const { isEmailEnabled } = require('../../services/emailService');
 const { logError } = require('../../services/logService');
 const { getConfig } = require('../../config/config');
+const { PRODUCT_NAME } = require('../../config/product');
 const {
     ValidationError,
     ForbiddenError,
     AppError,
 } = require('../../shared/errors');
 
-const ISSUER = 'Tududi';
+const ISSUER = PRODUCT_NAME;
 const SETUP_TTL_MS = 10 * 60 * 1000;
 const RECOVERY_CODE_COUNT = 10;
 // No 0/o, 1/l/i: a code is read off paper and typed back.

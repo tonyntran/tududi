@@ -4,12 +4,10 @@ import { HeartIcon } from '@heroicons/react/24/outline';
 import { Navigate } from 'react-router-dom';
 import { getApiPath } from '../config/paths';
 import { getFeatureFlags } from '../utils/featureFlags';
+import ProductLogo from './Shared/ProductLogo';
+import { PRODUCT_NAME } from '../../backend/config/product';
 
-interface AboutProps {
-    isDarkMode?: boolean;
-}
-
-const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
+const About: React.FC = () => {
     const { t } = useTranslation();
     const [version, setVersion] = useState<string>('0.3');
     // The page is about the open source project and its donations, which
@@ -50,18 +48,35 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                     {/* Logo and Version */}
                     <div className="text-center mb-8">
                         <div className="flex justify-center mb-4">
-                            <img
-                                src={
-                                    isDarkMode
-                                        ? '/wide-logo-light.png'
-                                        : '/wide-logo-dark.png'
-                                }
-                                alt="tududi"
-                                className="h-16 w-auto"
-                            />
+                            <ProductLogo className="text-4xl" />
                         </div>
                         <p className="text-lg text-gray-600 dark:text-gray-400">
                             {t('about.version', 'Version')} {version}
+                        </p>
+                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                            {t(
+                                'about.basedOn',
+                                '{{product}} is based on tududi, an open source project by Chris Veleris, released under the MIT License.',
+                                { product: PRODUCT_NAME }
+                            )}
+                        </p>
+                        <p className="mt-1 text-sm space-x-4">
+                            <a
+                                href="https://github.com/chrisvel/tududi"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                                tududi
+                            </a>
+                            <a
+                                href="https://github.com/chrisvel/tududi/blob/main/LICENSE"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                                MIT License
+                            </a>
                         </p>
                     </div>
 
@@ -182,7 +197,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 >
                                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                                 </svg>
-                                Official Website
+                                tududi website
                             </a>
                             <a
                                 href="https://reddit.com/r/tududi"

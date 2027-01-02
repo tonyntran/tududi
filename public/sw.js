@@ -1,7 +1,8 @@
 // v2: manifest.json gained a share_target member, and the static cache is
 // cache-first — existing installs need the stale copy evicted to pick it up
 // v3: push notifications
-const CACHE_VERSION = 'tududi-v3';
+// v4: renamed to Homebase, new icons
+const CACHE_VERSION = 'tududi-v4';
 const API_CACHE = 'tududi-api-v1';
 const SYNC_QUEUE = 'tududi-sync-queue';
 
@@ -42,9 +43,9 @@ let sessionUserId = null;
 const STATIC_ASSETS = [
     '/',
     '/manifest.json',
-    '/favicon.ico',
-    '/apple-touch-icon.png',
-    '/icon-logo.png',
+    '/favicon.ico?v=2',
+    '/apple-touch-icon.png?v=2',
+    '/icon-logo.png?v=2',
 ];
 
 // ─── Install ────────────────────────────────────────────────────────────────
@@ -377,12 +378,12 @@ self.addEventListener('push', (event) => {
 
     // Always show something: iOS revokes the subscription of a site that
     // receives a push without displaying a notification.
-    const title = payload.title || 'tududi';
+    const title = payload.title || 'Homebase';
     event.waitUntil(
         self.registration.showNotification(title, {
             body: payload.body || '',
-            icon: '/icon-logo.png',
-            badge: '/favicon-48.png',
+            icon: '/icon-logo.png?v=2',
+            badge: '/favicon-48.png?v=2',
             tag: payload.tag || undefined,
             data: { url: payload.url || '/' },
         })

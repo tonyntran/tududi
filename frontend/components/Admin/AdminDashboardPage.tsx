@@ -12,6 +12,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { getApiPath } from '../../config/paths';
 import { handleAuthResponse } from '../../utils/authUtils';
+import { PRODUCT_NAME } from '../../../backend/config/product';
 import AdminBlogSettings from './AdminBlogSettings';
 import AdminUserStatusTable from './AdminUserStatusTable';
 import AdminTrends, { Delta, Trends, percentOf } from './AdminTrends';
@@ -129,11 +130,12 @@ const AdminDashboardPage: React.FC = () => {
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
                 {t(
                     'admin.dashboard.subtitleTotals',
-                    '{{users}} users · {{tasks}} tasks · {{waitlist}} on the waitlist · tududi {{version}} · {{env}}',
+                    '{{users}} users · {{tasks}} tasks · {{waitlist}} on the waitlist · {{product}} {{version}} · {{env}}',
                     {
                         users: data.users.total,
                         tasks: data.content.tasks,
                         waitlist: data.waitlist.total,
+                        product: PRODUCT_NAME,
                         version: data.instance.version,
                         env: data.instance.environment,
                     }

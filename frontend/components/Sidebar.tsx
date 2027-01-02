@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { getAssetPath } from '../config/paths';
 import { Area } from '../entities/Area';
 import { Note } from '../entities/Note';
 import { Tag } from '../entities/Tag';
@@ -28,6 +27,7 @@ import { useStore } from '../store/useStore';
 import type { SidebarVisibleSections } from './Profile/types';
 import { sidebarPercentToRem } from '../utils/sidebarWidth';
 import type { SidebarSectionId } from '../utils/sidebarLayout';
+import ProductLogo from './Shared/ProductLogo';
 
 interface SidebarProps {
     isSidebarOpen: boolean;
@@ -220,15 +220,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <SidebarResizeHandle />
                     <div className="h-14 mt-2 flex-shrink-0 flex items-center justify-between pl-5 pr-3">
                         <Link to="/" className="flex items-center no-underline">
-                            <img
-                                src={getAssetPath(
-                                    isDarkMode
-                                        ? 'wide-logo-light.png'
-                                        : 'wide-logo-dark.png'
-                                )}
-                                alt="tududi"
-                                className="h-8 w-auto"
-                            />
+                            <ProductLogo className="text-xl" />
                         </Link>
                         <button
                             type="button"

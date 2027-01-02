@@ -1,4 +1,5 @@
 const path = require('path');
+const { PRODUCT_NAME } = require('./product');
 
 if (
     process.env.NODE_ENV !== 'production' &&
@@ -91,7 +92,7 @@ const emailConfig = {
     },
     from: {
         address: process.env.EMAIL_FROM_ADDRESS,
-        name: process.env.EMAIL_FROM_NAME || 'Tududi',
+        name: process.env.EMAIL_FROM_NAME || PRODUCT_NAME,
     },
 };
 

@@ -33,12 +33,7 @@ const renderPage = (isSignedIn: boolean) =>
             <Routes>
                 <Route
                     path="/oauth/consent"
-                    element={
-                        <OAuthConsent
-                            isSignedIn={isSignedIn}
-                            isDarkMode={false}
-                        />
-                    }
+                    element={<OAuthConsent isSignedIn={isSignedIn} />}
                 />
                 <Route path="/login" element={<div>Login page</div>} />
             </Routes>

@@ -470,10 +470,11 @@ const mfaModule = require('./modules/mfa');
 if (config.swagger.enabled) {
     const swaggerUi = require('swagger-ui-express');
     const swaggerSpec = require('./config/swagger');
+    const { PRODUCT_NAME } = require('./config/product');
 
     const swaggerUiOptions = {
-        customSiteTitle: 'Tududi API Documentation',
-        customfavIcon: '/favicon.ico',
+        customSiteTitle: `${PRODUCT_NAME} API Documentation`,
+        customfavIcon: '/favicon.ico?v=2',
         customCss: '.swagger-ui .topbar { display: none }',
         swaggerOptions: {
             url: '/api-docs/swagger.json',

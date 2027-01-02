@@ -92,7 +92,7 @@ describe('Admin user emails', () => {
         );
         expect(preview.status).toBe(200);
         expect(preview.body.to).toBe(user.email);
-        expect(preview.body.subject).toBe('Reset your Tududi password');
+        expect(preview.body.subject).toBe('Reset your Homebase password');
         expect(preview.body.text).toContain(preview.body.link_placeholder);
         expect(emailService.sendEmail).not.toHaveBeenCalled();
 
