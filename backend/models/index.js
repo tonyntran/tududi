@@ -12,6 +12,7 @@ const Task = require('./task')(sequelize);
 const Tag = require('./tag')(sequelize);
 const Note = require('./note')(sequelize);
 const InboxItem = require('./inbox_item')(sequelize);
+const Idea = require('./idea')(sequelize);
 const TaskEvent = require('./task_event')(sequelize);
 const TaskRelation = require('./task_relation')(sequelize);
 const Comment = require('./comment')(sequelize);
@@ -140,6 +141,9 @@ Project.hasMany(Note, { foreignKey: 'project_id' });
 
 User.hasMany(InboxItem, { foreignKey: 'user_id' });
 InboxItem.belongsTo(User, { foreignKey: 'user_id' });
+
+User.hasMany(Idea, { foreignKey: 'user_id' });
+Idea.belongsTo(User, { foreignKey: 'user_id' });
 
 User.hasMany(TaskEvent, { foreignKey: 'user_id', as: 'TaskEvents' });
 TaskEvent.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
@@ -661,6 +665,7 @@ module.exports = {
     Tag,
     Note,
     InboxItem,
+    Idea,
     TaskEvent,
     TaskRelation,
     Comment,

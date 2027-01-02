@@ -16,6 +16,7 @@ export interface Features {
 
 export interface SidebarVisibleSections {
     inbox?: boolean;
+    ideas?: boolean;
     today?: boolean;
     allTasks?: boolean;
     upcomingTasks?: boolean;

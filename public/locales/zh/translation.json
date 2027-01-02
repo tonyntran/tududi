@@ -101,7 +101,8 @@
     "telegramProblem": "Telegram 连接出现问题",
     "resize": "调整侧边栏宽度",
     "collapseViews": "收起视图列表",
-    "expandViews": "展开视图列表"
+    "expandViews": "展开视图列表",
+    "ideas": "Ideas"
   },
   "navigation": {
     "home": "首页",
@@ -3043,7 +3044,14 @@
       "oneItemPerLineHelp": "关闭:输入的全部内容成为一个条目,第一行是标题,其余行是备注。开启:每一行都成为单独的条目。",
       "save": "保存",
       "title": "添加条目"
-    }
+    },
+    "idea": "Idea",
+    "savedIdea": "Saved \"{{title}}\" to Ideas.",
+    "savedIdeas": "Saved {{total}} ideas to Ideas.",
+    "nounIdea": "idea",
+    "nounIdeaMany": "ideas",
+    "wordDetails": "details",
+    "ideaNoFiles": "Ideas cannot hold files. Remove them or add this to something else."
   },
   "area": {
     "loadError": "无法加载区域"
@@ -3499,5 +3507,38 @@
     "legendGoal": "目标日期",
     "legendArea": "区域汇总",
     "legendProject": "项目汇总"
+  },
+  "ideas": {
+    "title": "Ideas",
+    "add": "Add idea",
+    "columnsLabel": "Columns",
+    "columns": {
+      "new": "New",
+      "exploring": "Exploring",
+      "parked": "Parked"
+    },
+    "empty": "No ideas here.",
+    "options": "Options",
+    "optionsFor": "Options for {{title}}",
+    "makeProject": "Make it a project",
+    "makeTask": "Make it a task",
+    "moveTo": "Move to {{column}}",
+    "moved": "Moved \"{{title}}\" to {{column}}.",
+    "nowProject": "\"{{title}}\" is now a project.",
+    "nowTask": "\"{{title}}\" is now a task.",
+    "editIdea": "Edit idea",
+    "titleLabel": "Title",
+    "detailsLabel": "Details",
+    "titleRequired": "An idea needs a title.",
+    "deleteTitle": "Delete idea",
+    "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+    "deleted": "Idea deleted.",
+    "loadError": "Could not load your ideas.",
+    "saveError": "Could not save the idea.",
+    "moveError": "Could not move the idea.",
+    "convertError": "Could not convert it. The idea is still here.",
+    "deleteError": "Could not delete the idea.",
+    "undoError": "Could not undo. Try again.",
+    "undoChanged": "It has changed since, so it was kept and the idea was not restored."
   }
 }

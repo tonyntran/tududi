@@ -127,7 +127,7 @@ describe('SidebarLayoutEditor', () => {
         expect(
             screen.getByRole('switch', { name: 'Show Notes' })
         ).toHaveAttribute('aria-checked', 'true');
-        expect(screen.getAllByRole('switch')).toHaveLength(20);
+        expect(screen.getAllByRole('switch')).toHaveLength(21);
     });
 
     it('reports the item when a switch is clicked', () => {
@@ -228,6 +228,7 @@ describe('SidebarLayoutEditor', () => {
             });
 
             expect(onReorder).toHaveBeenCalledWith('links', [
+                'ideas',
                 'today',
                 'upcomingTasks',
                 'inbox',

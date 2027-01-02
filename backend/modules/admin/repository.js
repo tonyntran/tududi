@@ -66,6 +66,7 @@ class AdminRepository {
             ],
             ['views', 'View', {}],
             ['inbox', 'InboxItem', {}],
+            ['ideas', 'Idea', {}],
         ];
 
         const results = await Promise.all(
@@ -100,7 +101,7 @@ class AdminRepository {
         return byUser;
     }
 
-    // Users who created a task, project, note, area or inbox item since
+    // Users who created a task, project, note, area, inbox item or idea since
     // `since`, optionally only among `userIds`. Signup seeds none of these,
     // so a row means the person did something. Recurring instances are
     // made by the scheduler and do not count.
@@ -113,6 +114,7 @@ class AdminRepository {
             ['Note', {}],
             ['Area', {}],
             ['InboxItem', {}],
+            ['Idea', {}],
         ];
         const scope = userIds ? { user_id: userIds } : {};
         const results = await Promise.all(

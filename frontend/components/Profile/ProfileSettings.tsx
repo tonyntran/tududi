@@ -53,8 +53,8 @@ import ApiKeysTab from './tabs/ApiKeysTab';
 import FeaturesTab from './tabs/FeaturesTab';
 import SidebarTab from './tabs/SidebarTab';
 import {
-    DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
+    resolveLinkOrder,
     resolveOrder,
 } from '../../utils/sidebarLayout';
 import TelegramTab from './tabs/TelegramTab';
@@ -1600,9 +1600,8 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ currentUser }) => {
                                         formData.sidebar_settings
                                             ?.visibleSections || {}
                                     }
-                                    linkOrder={resolveOrder(
-                                        formData.sidebar_settings?.linkOrder,
-                                        DEFAULT_LINK_ORDER
+                                    linkOrder={resolveLinkOrder(
+                                        formData.sidebar_settings?.linkOrder
                                     )}
                                     sectionOrder={resolveOrder(
                                         formData.sidebar_settings?.sectionOrder,

@@ -28,6 +28,7 @@ All Sequelize models are defined in `/backend/models/` and associations are conf
 | **Comment** | `comment.js` | Task comments | task_id, user_id, body, parent_comment_id, mentioned_person_uids, deleted_at |
 | **CommentReaction** | `comment_reaction.js` | Comment reactions | comment_id, user_id, reaction_type (like/dislike) |
 | **InboxItem** | `inbox_item.js` | Inbox entries | content, title, status, source, user_id |
+| **Idea** | `idea.js` | Cards on the Ideas board | title, details, status (new/exploring/parked), converted_type, converted_uid, user_id |
 | **Notification** | `notification.js` | User notifications | user_id, type, level, title, data, read_at, dismissed_at |
 | **View** | `view.js` | Saved views | name, search_query, filters, is_pinned, user_id |
 | **Backup** | `backup.js` | Backup records | user_id, file_path, file_size, item_counts, version |

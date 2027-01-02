@@ -7,6 +7,9 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Added
 
+- An Ideas board at `/ideas` with the columns New, Exploring and Parked, and an
+  Idea choice in the Add box. An idea can become a project or a task, with
+  Undo.
 - tududi.com serves `/.well-known/security.txt`, which points to private
   vulnerability reporting on GitHub.
 

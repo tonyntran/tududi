@@ -1,5 +1,6 @@
 export const DEFAULT_LINK_ORDER = [
     'inbox',
+    'ideas',
     'today',
     'upcomingTasks',
     'calendar',
@@ -54,6 +55,16 @@ export const resolveOrder = <T extends string>(
         if (!result.includes(id)) result.push(id);
     }
     return result;
+};
+
+// A link order saved before Ideas existed gets it where a new account has it,
+// right under Inbox, instead of at the end.
+export const resolveLinkOrder = (saved: unknown): SidebarLinkId[] => {
+    const order = resolveOrder<SidebarLinkId>(saved, DEFAULT_LINK_ORDER);
+    if (!Array.isArray(saved) || saved.includes('ideas')) return order;
+    const others: SidebarLinkId[] = order.filter((id) => id !== 'ideas');
+    others.splice(others.indexOf('inbox') + 1, 0, 'ideas');
+    return others;
 };
 
 export const sortByOrder = <T extends { id: string }>(

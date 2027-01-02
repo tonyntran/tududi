@@ -59,7 +59,7 @@ const base = () => getConfig().frontendUrl.replace(/\/$/, '');
 // or completed a task, as a Map of user id to Date. Recurring instances are
 // made by the scheduler and do not count. Users with none are missing.
 async function lastActivity(userIds = null) {
-    const { Task, Project, Note, Area, InboxItem } = models();
+    const { Task, Project, Note, Area, InboxItem, Idea } = models();
     const scope = userIds ? { user_id: userIds } : {};
     const kinds = [
         [Task, 'created_at', { recurring_parent_id: null }],
@@ -68,6 +68,7 @@ async function lastActivity(userIds = null) {
         [Note, 'created_at', {}],
         [Area, 'created_at', {}],
         [InboxItem, 'created_at', {}],
+        [Idea, 'created_at', {}],
     ];
     const results = await Promise.all(
         kinds.map(([Model, field, where]) =>

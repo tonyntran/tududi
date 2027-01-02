@@ -7,7 +7,10 @@ const { logError } = require('../../../services/logService');
 // are the caller's business; `task` must come with its Attachments loaded.
 // `skipWebhooks` keeps a bulk caller (undoing an import) from sending one
 // task.deleted per row.
-async function destroyTaskRows(task, { skipWebhooks = false } = {}) {
+async function destroyTaskRows(
+    task,
+    { skipWebhooks = false, transaction } = {}
+) {
     const taskId = task.id;
 
     // Before the row goes away, so the remote copy does not survive to be
@@ -26,22 +29,25 @@ async function destroyTaskRows(task, { skipWebhooks = false } = {}) {
     await TaskEvent.destroy({
         where: { task_id: taskId },
         force: true,
+        transaction,
     });
 
     await sequelize.query('DELETE FROM tasks_tags WHERE task_id = ?', {
         replacements: [taskId],
+        transaction,
     });
 
     await sequelize.query(
         'DELETE FROM task_relations WHERE source_task_id = ? OR target_task_id = ?',
-        { replacements: [taskId, taskId] }
+        { replacements: [taskId, taskId], transaction }
     );
 
     await sequelize.query('DELETE FROM user_task_orders WHERE task_id = ?', {
         replacements: [taskId],
+        transaction,
     });
 
-    await taskRepository.clearRecurringParent(taskId);
+    await taskRepository.clearRecurringParent(taskId, { transaction });
 
     // Unlink attachment files from disk before destroying rows, so a
     // dangling file never outlives the record that gated its access
@@ -50,9 +56,10 @@ async function destroyTaskRows(task, { skipWebhooks = false } = {}) {
     await TaskAttachment.destroy({
         where: { task_id: taskId },
         force: true,
+        transaction,
     });
 
-    await task.destroy({ force: true, skipWebhooks });
+    await task.destroy({ force: true, skipWebhooks, transaction });
 }
 
 module.exports = { destroyTaskRows };

@@ -101,7 +101,8 @@
     "telegramProblem": "Telegram 연결 문제",
     "resize": "사이드바 크기 조정",
     "collapseViews": "뷰 목록 접기",
-    "expandViews": "뷰 목록 펼치기"
+    "expandViews": "뷰 목록 펼치기",
+    "ideas": "Ideas"
   },
   "navigation": {
     "home": "홈",
@@ -3043,7 +3044,14 @@
       "oneItemPerLineHelp": "끔: 입력한 내용 전체가 하나의 항목이 되며, 첫 줄은 제목, 나머지 줄은 메모가 됩니다. 켬: 각 줄이 별도의 항목이 됩니다.",
       "save": "저장",
       "title": "항목 추가"
-    }
+    },
+    "idea": "Idea",
+    "savedIdea": "Saved \"{{title}}\" to Ideas.",
+    "savedIdeas": "Saved {{total}} ideas to Ideas.",
+    "nounIdea": "idea",
+    "nounIdeaMany": "ideas",
+    "wordDetails": "details",
+    "ideaNoFiles": "Ideas cannot hold files. Remove them or add this to something else."
   },
   "area": {
     "loadError": "영역을 불러오지 못했습니다"
@@ -3499,5 +3507,38 @@
     "legendGoal": "목표 날짜",
     "legendArea": "영역 요약",
     "legendProject": "프로젝트 요약"
+  },
+  "ideas": {
+    "title": "Ideas",
+    "add": "Add idea",
+    "columnsLabel": "Columns",
+    "columns": {
+      "new": "New",
+      "exploring": "Exploring",
+      "parked": "Parked"
+    },
+    "empty": "No ideas here.",
+    "options": "Options",
+    "optionsFor": "Options for {{title}}",
+    "makeProject": "Make it a project",
+    "makeTask": "Make it a task",
+    "moveTo": "Move to {{column}}",
+    "moved": "Moved \"{{title}}\" to {{column}}.",
+    "nowProject": "\"{{title}}\" is now a project.",
+    "nowTask": "\"{{title}}\" is now a task.",
+    "editIdea": "Edit idea",
+    "titleLabel": "Title",
+    "detailsLabel": "Details",
+    "titleRequired": "An idea needs a title.",
+    "deleteTitle": "Delete idea",
+    "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+    "deleted": "Idea deleted.",
+    "loadError": "Could not load your ideas.",
+    "saveError": "Could not save the idea.",
+    "moveError": "Could not move the idea.",
+    "convertError": "Could not convert it. The idea is still here.",
+    "deleteError": "Could not delete the idea.",
+    "undoError": "Could not undo. Try again.",
+    "undoChanged": "It has changed since, so it was kept and the idea was not restored."
   }
 }

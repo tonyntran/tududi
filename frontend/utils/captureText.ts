@@ -1,7 +1,8 @@
-export type CaptureTarget = 'inbox' | 'task' | 'note' | 'project';
+export type CaptureTarget = 'inbox' | 'idea' | 'task' | 'note' | 'project';
 
 export const CAPTURE_TARGETS: CaptureTarget[] = [
     'inbox',
+    'idea',
     'task',
     'note',
     'project',

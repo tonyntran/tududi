@@ -123,6 +123,7 @@ async function resetDemo({ force = false } = {}) {
             Note,
             Tag,
             InboxItem,
+            Idea,
             Goal,
             View,
             Person,
@@ -133,6 +134,7 @@ async function resetDemo({ force = false } = {}) {
         await Task.destroy({ ...where, force: true });
         await Note.destroy({ ...where, force: true });
         await InboxItem.destroy({ ...where, force: true });
+        await Idea.destroy({ ...where, force: true });
         await Project.destroy({ ...where, force: true });
         await Goal.destroy({ ...where, force: true });
         await Area.destroy({ ...where, force: true });

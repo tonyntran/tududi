@@ -63,6 +63,7 @@ import DailyBriefPage from './components/Insights/DailyBriefPage';
 import PeopleList from './components/People/PeopleList';
 import PersonDetails from './components/People/PersonDetails';
 import EveryoneDashboard from './components/Everyone/EveryoneDashboard';
+import IdeasPage from './components/Ideas/IdeasPage';
 import Roadmap from './components/Roadmap/Roadmap';
 import GroupPage from './components/Groups/GroupPage';
 import Templates from './components/Templates/Templates';
@@ -688,6 +689,7 @@ const App: React.FC = () => {
                                 path="/everyone"
                                 element={<EveryoneDashboard />}
                             />
+                            <Route path="/ideas" element={<IdeasPage />} />
                             <Route path="/roadmap" element={<Roadmap />} />
                             <Route
                                 path="/groups/:uid"

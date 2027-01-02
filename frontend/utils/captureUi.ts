@@ -62,6 +62,10 @@ export const openCapture = (
     });
 };
 
+// The box starts on Inbox everywhere but on the Ideas page.
+export const captureTargetFor = (pathname: string): CaptureTarget =>
+    /^\/ideas\/?$/.test(pathname) ? 'idea' : 'inbox';
+
 export const closeCapture = (): void => {
     if (state.open) {
         setState({ ...state, open: false });

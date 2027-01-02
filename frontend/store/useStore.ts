@@ -13,6 +13,7 @@ import type { Focus } from '../utils/focus';
 import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
+    resolveLinkOrder,
     resolveOrder,
 } from '../utils/sidebarLayout';
 import {
@@ -1145,10 +1146,7 @@ export const useStore = create<StoreState>((set: any) => ({
             set((state) => ({
                 userSettingsStore: {
                     ...state.userSettingsStore,
-                    sidebarLinkOrder: resolveOrder(
-                        linkOrder,
-                        DEFAULT_LINK_ORDER
-                    ),
+                    sidebarLinkOrder: resolveLinkOrder(linkOrder),
                     sidebarSectionOrder: resolveOrder(
                         sectionOrder,
                         DEFAULT_SECTION_ORDER

@@ -13,12 +13,13 @@ interface CaptureDestinationsProps {
 
 const LABELS: Record<CaptureTarget, { key: string; fallback: string }> = {
     inbox: { key: 'capture.inbox', fallback: 'Inbox' },
+    idea: { key: 'capture.idea', fallback: 'Idea' },
     task: { key: 'capture.task', fallback: 'Task' },
     note: { key: 'capture.note', fallback: 'Note' },
     project: { key: 'capture.project', fallback: 'Project' },
 };
 
-// "Add to  Inbox | Task | Note | Project": what the text becomes is always
+// "Add to  Inbox | Idea | Task | Note | Project": what the text becomes is always
 // visible next to the button that saves it.
 const CaptureDestinations: React.FC<CaptureDestinationsProps> = ({
     value,

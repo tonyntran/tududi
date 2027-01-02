@@ -138,6 +138,7 @@ tududi/                      # Repository root
 │   ├── mcp/              # Model Context Protocol server and tools
 │   ├── ai-assistant/     # Daily Brief, task and project insights
 │   ├── inbox/            # Inbox items
+│   ├── ideas/            # Ideas board
 │   ├── habits/           # Habit tracking
 │   ├── notifications/    # Notification system
 │   ├── reports/          # GTD report
@@ -167,7 +168,7 @@ tududi/                      # Repository root
 │   ├── comment.js, comment_reaction.js      # Task comments
 │   ├── api_token.js, auth_audit_log.js, oidc_identity.js, oidc_state_nonce.js
 │   ├── recurringCompletion.js, task_event.js, task_attachment.js
-│   ├── inbox_item.js, notification.js, view.js, backup.js, setting.js, action.js
+│   ├── inbox_item.js, idea.js, notification.js, view.js, backup.js, setting.js, action.js
 │   ├── caldav_*.js, calendar_token.js       # CalDAV
 │   ├── user_project_area.js                 # Per-user area placement of shared projects
 │   ├── billing_account.js, billing_event.js, usage_counter.js, churn_counter.js, waitlist_subscriber.js  # Hosted mode
@@ -353,6 +354,7 @@ tududi/                      # Repository root
 │   │
 │   ├── Habits/         # Habit tracking UI
 │   ├── Inbox/          # Inbox management
+│   ├── Ideas/          # Ideas board
 │   ├── Calendar/       # Calendar view
 │   ├── Kanban/         # Kanban board
 │   ├── Eisenhower/     # Eisenhower matrix

@@ -87,6 +87,7 @@ const CLEANUP_TABLES = [
     'oauth_clients',
     'backups',
     'inbox_items',
+    'ideas',
     'tasks',
     'notes',
     'tags',

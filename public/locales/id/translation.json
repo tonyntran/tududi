@@ -101,7 +101,8 @@
     "telegramProblem": "Masalah koneksi Telegram",
     "resize": "Ubah ukuran bilah sisi",
     "collapseViews": "Ciutkan daftar tampilan",
-    "expandViews": "Luaskan daftar tampilan"
+    "expandViews": "Luaskan daftar tampilan",
+    "ideas": "Ideas"
   },
   "navigation": {
     "home": "Beranda",
@@ -3043,7 +3044,14 @@
       "oneItemPerLineHelp": "Mati: semua yang kamu ketik menjadi satu item, dengan baris pertama sebagai judul dan baris lain sebagai catatan. Nyala: setiap baris menjadi item tersendiri.",
       "save": "Menyimpan",
       "title": "Menambahkan item"
-    }
+    },
+    "idea": "Idea",
+    "savedIdea": "Saved \"{{title}}\" to Ideas.",
+    "savedIdeas": "Saved {{total}} ideas to Ideas.",
+    "nounIdea": "idea",
+    "nounIdeaMany": "ideas",
+    "wordDetails": "details",
+    "ideaNoFiles": "Ideas cannot hold files. Remove them or add this to something else."
   },
   "area": {
     "loadError": "Gagal memuat area"
@@ -3499,5 +3507,38 @@
     "legendGoal": "Tanggal target",
     "legendArea": "Ringkasan area",
     "legendProject": "Ringkasan proyek"
+  },
+  "ideas": {
+    "title": "Ideas",
+    "add": "Add idea",
+    "columnsLabel": "Columns",
+    "columns": {
+      "new": "New",
+      "exploring": "Exploring",
+      "parked": "Parked"
+    },
+    "empty": "No ideas here.",
+    "options": "Options",
+    "optionsFor": "Options for {{title}}",
+    "makeProject": "Make it a project",
+    "makeTask": "Make it a task",
+    "moveTo": "Move to {{column}}",
+    "moved": "Moved \"{{title}}\" to {{column}}.",
+    "nowProject": "\"{{title}}\" is now a project.",
+    "nowTask": "\"{{title}}\" is now a task.",
+    "editIdea": "Edit idea",
+    "titleLabel": "Title",
+    "detailsLabel": "Details",
+    "titleRequired": "An idea needs a title.",
+    "deleteTitle": "Delete idea",
+    "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+    "deleted": "Idea deleted.",
+    "loadError": "Could not load your ideas.",
+    "saveError": "Could not save the idea.",
+    "moveError": "Could not move the idea.",
+    "convertError": "Could not convert it. The idea is still here.",
+    "deleteError": "Could not delete the idea.",
+    "undoError": "Could not undo. Try again.",
+    "undoChanged": "It has changed since, so it was kept and the idea was not restored."
   }
 }

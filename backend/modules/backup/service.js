@@ -136,6 +136,7 @@ class BackupService {
             tags: backupData.data.tags?.length || 0,
             notes: backupData.data.notes?.length || 0,
             inbox_items: backupData.data.inbox_items?.length || 0,
+            ideas: backupData.data.ideas?.length || 0,
             views: backupData.data.views?.length || 0,
             accounts: backupData.instance?.accounts?.length || 0,
         };

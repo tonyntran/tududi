@@ -970,7 +970,7 @@ class AdminService {
         ]);
 
         // Accounts that exist but never created anything: no task, habit,
-        // project, note, area, goal, tag, person, view or inbox item.
+        // project, note, area, goal, tag, person, view, inbox item or idea.
         const empty = userIds.filter((u) => {
             const entry = itemsByUser.get(u.id);
             return !entry || Object.keys(entry.counts).length === 0;

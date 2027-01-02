@@ -153,6 +153,7 @@ describe('AppLauncherModal', () => {
 
             expect(idsIn('links')).toEqual([
                 'inbox',
+                'ideas',
                 'today',
                 'upcoming',
                 'calendar',
