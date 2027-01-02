@@ -10,8 +10,13 @@ module.exports = {
     '^.+\\.(ts|tsx)$': 'ts-jest',
     '^.+\\.(js|jsx)$': 'babel-jest'
   },
-  // Plain CommonJS shared with tailwind.config.js, nothing to transform.
-  transformIgnorePatterns: ['/node_modules/', '<rootDir>/tailwind.palettes.js'],
+  // Plain CommonJS shared with tailwind.config.js and the backend, nothing to
+  // transform.
+  transformIgnorePatterns: [
+    '/node_modules/',
+    '<rootDir>/tailwind.palettes.js',
+    '<rootDir>/backend/'
+  ],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],
   setupFilesAfterEnv: ['<rootDir>/frontend/__tests__/setup.ts'],
   moduleNameMapper: {

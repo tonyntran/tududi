@@ -40,8 +40,8 @@ Tududi is an installable Progressive Web App (PWA). Users can add it to their ho
 ```json
 {
   "id": "/",
-  "name": "tududi",
-  "short_name": "tududi",
+  "name": "Homebase",
+  "short_name": "Homebase",
   "description": "A simple and effective task management application",
   "start_url": "/",
   "scope": "/",
@@ -56,11 +56,11 @@ Tududi is an installable Progressive Web App (PWA). Users can add it to their ho
     "params": { "title": "title", "text": "text", "url": "url" }
   },
   "icons": [
-    { "src": "/icon-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" },
-    { "src": "/favicon-16.png", "sizes": "16x16", "type": "image/png" }
+    { "src": "/icon-logo.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon-32.png?v=2", "sizes": "32x32", "type": "image/png" },
+    { "src": "/favicon-16.png?v=2", "sizes": "16x16", "type": "image/png" }
   ]
 }
 ```
@@ -68,6 +68,7 @@ Tududi is an installable Progressive Web App (PWA). Users can add it to their ho
 **Icon notes:**
 - `purpose: "any"` — standard icon used in most contexts
 - `purpose: "maskable"` — Android adaptive icon; the 512×512 PNG has safe-zone padding
+- `?v=2` — the server sends icons as immutable for a year, so raise it here, in `index.html` and in `sw.js` when an icon changes
 - Two separate entries are required; `"purpose": "any maskable"` in a single entry is a spec violation
 
 **Sub-path deployments (e.g. Home Assistant ingress):** The static `start_url: "/"` and `scope: "/"` will not match the ingress path, so the install prompt will not appear. A dynamic manifest served from the backend is needed for those deployments — this is a known limitation and a future enhancement.
@@ -298,7 +299,7 @@ async function handleApiGet(request) {
 When making a breaking change to the static asset structure — removing or renaming a cached file, or editing a pre-cached one such as `manifest.json`, since cache-first would otherwise serve the stale copy forever — bump `CACHE_VERSION` at the top of `public/sw.js`:
 
 ```javascript
-const CACHE_VERSION = 'tududi-v4'; // was tududi-v3
+const CACHE_VERSION = 'tududi-v5'; // was tududi-v4
 ```
 
 The `activate` event deletes all caches that don't match the current `CACHE_VERSION` or `API_CACHE`. If the API response format changes significantly, also bump `API_CACHE`:

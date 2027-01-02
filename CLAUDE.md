@@ -10,6 +10,8 @@ This documentation is designed for AI assistants and developers working with the
 
 ## Quick Start
 
+This fork is shown to users as **Homebase**. The name lives in `backend/config/product.js` and is swapped into upstream's strings as they load, so keep writing `tududi` in locale files and leave identifiers alone.
+
 Tududi is a self-hosted task management system with hierarchical organization (Areas > Goals > Projects > Tasks), smart recurring tasks, and multi-channel integration.
 
 **Tech Stack:** React 18 + TypeScript, Express + Sequelize, PostgreSQL

@@ -116,7 +116,9 @@ describe('PublicNotePage', () => {
 
         const navbar = screen.getByTestId('public-note-navbar');
         expect(navbar).toHaveTextContent('Sign In');
-        expect(screen.getByAltText('tududi')).toBeInTheDocument();
+        expect(
+            screen.getByRole('img', { name: 'Homebase' })
+        ).toBeInTheDocument();
         expect(screen.queryByTestId('sidebar')).not.toBeInTheDocument();
         expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
     });

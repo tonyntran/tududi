@@ -391,12 +391,7 @@ const App: React.FC = () => {
                     to /login and brought back. Outside the app layout. */}
                 <Route
                     path="/oauth/consent"
-                    element={
-                        <OAuthConsent
-                            isSignedIn={!!currentUser}
-                            isDarkMode={isDarkMode}
-                        />
-                    }
+                    element={<OAuthConsent isSignedIn={!!currentUser} />}
                 />
                 {/* A shared note: readable by anyone with the link, signed in
                     or not, and outside the app layout (no sidebar). */}
@@ -651,10 +646,7 @@ const App: React.FC = () => {
                                     />
                                 }
                             />
-                            <Route
-                                path="/about"
-                                element={<About isDarkMode={isDarkMode} />}
-                            />
+                            <Route path="/about" element={<About />} />
                             <Route
                                 path="/backup"
                                 element={

@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { withProductName } = require('../config/product');
 
 // Translation catalogs for the emails tududi sends. Codes are the app's own
 // (users.language), so Japanese is 'jp' and Ukrainian is 'ua', unlike the
@@ -11,6 +12,15 @@ const path = require('path');
 const DEFAULT_LANGUAGE = 'en';
 const LOCALES_DIR = path.join(__dirname, 'locales');
 const CATALOG_FILE = 'emails.json';
+
+// Only sent by tududi Cloud, so these keep its name.
+const HOSTED_EMAILS = [
+    'trialReminder',
+    'deletionWarning',
+    'emptyAccount',
+    'comeBack',
+    'nextMorning',
+];
 
 // Where an app code is not a BCP-47 tag, for Intl.
 const INTL_TAGS = { jp: 'ja', ua: 'uk' };
@@ -25,7 +35,13 @@ const catalogs = new Map();
 function getCatalog(language) {
     if (!catalogs.has(language)) {
         const file = path.join(LOCALES_DIR, language, CATALOG_FILE);
-        catalogs.set(language, JSON.parse(fs.readFileSync(file, 'utf8')));
+        catalogs.set(
+            language,
+            withProductName(
+                JSON.parse(fs.readFileSync(file, 'utf8')),
+                HOSTED_EMAILS
+            )
+        );
     }
     return catalogs.get(language);
 }

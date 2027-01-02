@@ -2,6 +2,7 @@
 
 const { User } = require('../../models');
 const { logError } = require('../../services/logService');
+const { PRODUCT_NAME } = require('../../config/product');
 const telegramPoller = require('./telegramPoller');
 const { getBotInfo } = require('./telegramApi');
 const {
@@ -12,7 +13,7 @@ const {
 
 async function sendWelcomeMessage(token, chatId) {
     return new Promise((resolve) => {
-        const welcomeText = `🎉 Welcome to tududi!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your tududi inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀`;
+        const welcomeText = `🎉 Welcome to ${PRODUCT_NAME}!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your ${PRODUCT_NAME} inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀`;
 
         const postData = JSON.stringify({
             chat_id: chatId,

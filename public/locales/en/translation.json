@@ -2162,6 +2162,7 @@
     "appreciation": "Thank you for using tududi! Your support helps keep this project alive and growing. If you find it useful, consider supporting the development.",
     "supportDevelopment": "Support Development",
     "community": "Community",
+    "basedOn": "{{product}} is based on tududi, an open source project by Chris Veleris, released under the MIT License.",
     "viewOnGitHub": "View on GitHub",
     "license": "Licensed for personal use",
     "builtBy": "Built by"

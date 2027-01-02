@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MoonIcon, SunIcon } from '@heroicons/react/24/solid';
-import { getApiPath, getAssetPath } from '../../config/paths';
+import { getApiPath } from '../../config/paths';
 import { PublicNote, fetchPublicNote } from '../../utils/publicNotesService';
 import PublicNoteArticle, { PublicNoteBackground } from './PublicNoteArticle';
+import ProductLogo from '../Shared/ProductLogo';
+import { PRODUCT_NAME } from '../../../backend/config/product';
 
 interface PublicNotePageProps {
     isSignedIn: boolean;
@@ -15,7 +17,7 @@ interface PublicNotePageProps {
 type Stage = 'loading' | 'ready' | 'unavailable' | 'failed';
 
 // A shared note, read by anyone who has the link: no sidebar and no account
-// needed, just the tududi navbar and a way in. The page and the API answer the
+// needed, just the navbar and a way in. The page and the API answer the
 // same for a link that never existed and one the owner switched off.
 const PublicNotePage: React.FC<PublicNotePageProps> = ({
     isSignedIn,
@@ -73,7 +75,7 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
     useEffect(() => {
         const previous = document.title;
         if (stage === 'ready' && note?.title) {
-            document.title = `${note.title} | tududi`;
+            document.title = `${note.title} | ${PRODUCT_NAME}`;
         }
         return () => {
             document.title = previous;
@@ -93,15 +95,7 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
             >
                 <div className="h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8">
                     <Link to={isSignedIn ? '/today' : '/login'}>
-                        <img
-                            src={getAssetPath(
-                                isDarkMode
-                                    ? 'wide-logo-light.png'
-                                    : 'wide-logo-dark.png'
-                            )}
-                            alt="tududi"
-                            className="h-9 w-auto"
-                        />
+                        <ProductLogo className="text-2xl" />
                     </Link>
                     <div className="flex items-center gap-2 sm:gap-3">
                         <button
