@@ -28,6 +28,7 @@ import {
 } from '../../utils/attachmentsService';
 import { noteLinksFor } from '../../utils/noteAttachmentLinks';
 import { withCarried } from '../../utils/carriedTokens';
+import { createIdea, deleteIdea } from '../../utils/ideasService';
 import { createNote, deleteNote, updateNote } from '../../utils/notesService';
 import {
     CaptureTarget,
@@ -147,9 +148,9 @@ interface QuickCaptureInputProps {
     openNoteModal?: (note: Note | null, inboxItemUid?: string) => void;
     cardClassName?: string;
     multiline?: boolean;
-    // One box for everything: an explicit "Add to Inbox | Task | Note |
-    // Project" choice decides what the text becomes, and every target reads
-    // dates, #tags, +projects and @people the same way.
+    // One box for everything: an explicit "Add to Inbox | Idea | Task | Note |
+    // Project" choice decides what the text becomes, and every target but
+    // Idea reads dates, #tags, +projects and @people the same way.
     unified?: boolean;
     defaultTarget?: CaptureTarget;
     // Keeps the box on defaultTarget, with scopeLabel shown beside it as a
@@ -384,6 +385,7 @@ const QuickCaptureInput = React.forwardRef<
         // Text with the picked tokens added to its first line, where the
         // box reads dates, people and areas
         const withPicked = (text: string, destination: CaptureTarget) => {
+            if (destination === 'idea') return text;
             const tokens = [
                 ...picked.tags.map((tag) => `#${tag}`),
                 ...(picked.project && destination !== 'project'
@@ -434,7 +436,9 @@ const QuickCaptureInput = React.forwardRef<
             // Only when the text changes, not when the host passes a new callback
         }, [inputText]);
         // The edit box and the main capture box both colour their tokens as you type.
-        const colourTokens = isEditMode || Boolean(unified);
+        // An idea is plain text, so nothing in it is read as a token.
+        const plainText = Boolean(unified) && target === 'idea';
+        const colourTokens = isEditMode || (Boolean(unified) && !plainText);
 
         useEffect(() => {
             setTarget(defaultTarget);
@@ -1030,6 +1034,7 @@ const QuickCaptureInput = React.forwardRef<
             }
             setInputText(newText);
             setCursorPosition(newCursorPosition);
+            if (plainText) return;
 
             // A "/" at the start of a word opens the token menu; it stays
             // open while what follows the "/" still filters it.
@@ -1828,6 +1833,11 @@ const QuickCaptureInput = React.forwardRef<
                 return { target: destination, uid: item.uid, title: first };
             }
 
+            if (destination === 'idea') {
+                const idea = await createIdea({ title: first, details: rest });
+                return { target: destination, uid: idea.uid, title: first };
+            }
+
             // Only tasks and projects have dates (and tasks an assignee), so
             // a note keeps its whole title apart from #tags and +project.
             let analysis: InboxAnalysis | null = null;
@@ -1973,6 +1983,18 @@ const QuickCaptureInput = React.forwardRef<
                               'Saved {{total}} items to Inbox.',
                               { total }
                           );
+                case 'idea':
+                    return total === 1
+                        ? t(
+                              'capture.savedIdea',
+                              'Saved "{{title}}" to Ideas.',
+                              { title }
+                          )
+                        : t(
+                              'capture.savedIdeas',
+                              'Saved {{total}} ideas to Ideas.',
+                              { total }
+                          );
                 case 'task':
                     return total === 1
                         ? t(
@@ -2018,6 +2040,8 @@ const QuickCaptureInput = React.forwardRef<
                     if (!item.uid) continue;
                     if (item.target === 'inbox') {
                         await deleteInboxItemWithStore(item.uid);
+                    } else if (item.target === 'idea') {
+                        await deleteIdea(item.uid);
                     } else if (item.target === 'task') {
                         await useStore
                             .getState()
@@ -2050,8 +2074,20 @@ const QuickCaptureInput = React.forwardRef<
             }
         };
 
-        // Files ride along with the text, whatever it becomes.
+        const showIdeaFilesError = () =>
+            showErrorToast(
+                t(
+                    'capture.ideaNoFiles',
+                    'Ideas cannot hold files. Remove them or add this to something else.'
+                )
+            );
+
+        // Files ride along with the text, whatever it becomes but an idea.
         const attachFiles = async (incoming: File[]) => {
+            if (plainText) {
+                if (incoming.length > 0) showIdeaFilesError();
+                return;
+            }
             await addFiles(incoming);
             inputRef.current?.focus();
         };
@@ -2103,7 +2139,10 @@ const QuickCaptureInput = React.forwardRef<
                     return uploadInboxAttachment(uid, file);
                 }
                 if (item.target === 'task') return uploadAttachment(uid, file);
-                return ownerAttachmentsApi(item.target, uid).upload(file);
+                return ownerAttachmentsApi(
+                    item.target as 'note' | 'project',
+                    uid
+                ).upload(file);
             };
             for (const { file } of toUpload) {
                 try {
@@ -2164,6 +2203,10 @@ const QuickCaptureInput = React.forwardRef<
             const raw =
                 inputText.trim() || (withFiles ? titleFromFiles(files) : '');
             if (!raw || isSaving || isPreparingFiles) return;
+            if (plainText && withFiles) {
+                showIdeaFilesError();
+                return;
+            }
 
             const texts = splitCaptureText(raw, captureSettings.oneItemPerLine);
             const captured: CapturedItem[] = [];
@@ -2749,6 +2792,12 @@ const QuickCaptureInput = React.forwardRef<
                     first: '',
                     rest: '',
                 },
+                idea: {
+                    one: t('capture.nounIdea', 'idea'),
+                    many: t('capture.nounIdeaMany', 'ideas'),
+                    first: t('capture.wordTitle', 'title'),
+                    rest: t('capture.wordDetails', 'details'),
+                },
                 task: {
                     one: t('capture.nounTask', 'task'),
                     many: t('capture.nounTaskMany', 'tasks'),
@@ -2838,7 +2887,10 @@ const QuickCaptureInput = React.forwardRef<
                     <div className="w-full sm:w-auto sm:flex-1 min-w-0">
                         <CaptureDestinations
                             value={target}
-                            onChange={setTarget}
+                            onChange={(next) => {
+                                closeSuggestions();
+                                setTarget(next);
+                            }}
                             locked={lockTarget}
                             scopeLabel={scopeLabel}
                         />
@@ -2861,13 +2913,13 @@ const QuickCaptureInput = React.forwardRef<
                             type="button"
                             data-testid="capture-attach"
                             onClick={() => fileInputRef.current?.click()}
-                            disabled={isSaving || isPreparingFiles}
+                            disabled={isSaving || isPreparingFiles || plainText}
                             title={t(
                                 'capture.attachHint',
                                 'Attach files. You can also paste or drop them here.'
                             )}
                             aria-label={t('capture.attach', 'Attach files')}
-                            className="rounded-lg p-2 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="rounded-lg p-2 disabled:opacity-40 disabled:pointer-events-none text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         >
                             <PaperClipIcon
                                 className="h-5 w-5"
@@ -2912,10 +2964,12 @@ const QuickCaptureInput = React.forwardRef<
                         >
                             {status
                                 ? status.text
-                                : `${enterHint} ${t(
-                                      'capture.hintSlash',
-                                      'Type / to add a project, area, date or tags.'
-                                  )}`}
+                                : plainText
+                                  ? enterHint
+                                  : `${enterHint} ${t(
+                                        'capture.hintSlash',
+                                        'Type / to add a project, area, date or tags.'
+                                    )}`}
                             {openableTaskUid && (
                                 <button
                                     type="button"
@@ -3245,7 +3299,9 @@ const QuickCaptureInput = React.forwardRef<
                                         />
                                     )}
                                 </div>
-                                {compact && selectedMetadata('line')}
+                                {compact &&
+                                    !plainText &&
+                                    selectedMetadata('line')}
                                 {unified && (
                                     <CaptureFiles
                                         files={files}
@@ -3255,7 +3311,9 @@ const QuickCaptureInput = React.forwardRef<
                                 )}
                             </div>
 
-                            {!compact && selectedMetadata('chips')}
+                            {!compact &&
+                                !plainText &&
+                                selectedMetadata('chips')}
 
                             <SuggestionsDropdown
                                 isVisible={

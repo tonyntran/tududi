@@ -101,7 +101,8 @@
     "telegramConnected": "Telegram connected",
     "telegramProblem": "Telegram connection problem",
     "collapseViews": "Collapse views list",
-    "expandViews": "Expand views list"
+    "expandViews": "Expand views list",
+    "ideas": "Ideas"
   },
   "navigation": {
     "home": "Home",
@@ -3454,7 +3455,14 @@
     "tooManyFiles": "Up to {{max}} files can be added at once.",
     "filesNotAttached": "Saved, but these files could not be attached: {{names}}",
     "filesAttached_one": "1 file attached.",
-    "filesAttached_other": "{{count}} files attached."
+    "filesAttached_other": "{{count}} files attached.",
+    "idea": "Idea",
+    "savedIdea": "Saved \"{{title}}\" to Ideas.",
+    "savedIdeas": "Saved {{total}} ideas to Ideas.",
+    "nounIdea": "idea",
+    "nounIdeaMany": "ideas",
+    "wordDetails": "details",
+    "ideaNoFiles": "Ideas cannot hold files. Remove them or add this to something else."
   },
   "attachments": {
     "limitReached": "Maximum 20 attachments allowed",
@@ -3948,5 +3956,38 @@
     "deny": "Cancel",
     "unknownApp": "An app",
     "expired": "This link has expired or was already used. Start again from the app you are connecting."
+  },
+  "ideas": {
+    "title": "Ideas",
+    "add": "Add idea",
+    "columnsLabel": "Columns",
+    "columns": {
+      "new": "New",
+      "exploring": "Exploring",
+      "parked": "Parked"
+    },
+    "empty": "No ideas here.",
+    "options": "Options",
+    "optionsFor": "Options for {{title}}",
+    "makeProject": "Make it a project",
+    "makeTask": "Make it a task",
+    "moveTo": "Move to {{column}}",
+    "moved": "Moved \"{{title}}\" to {{column}}.",
+    "nowProject": "\"{{title}}\" is now a project.",
+    "nowTask": "\"{{title}}\" is now a task.",
+    "editIdea": "Edit idea",
+    "titleLabel": "Title",
+    "detailsLabel": "Details",
+    "titleRequired": "An idea needs a title.",
+    "deleteTitle": "Delete idea",
+    "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+    "deleted": "Idea deleted.",
+    "loadError": "Could not load your ideas.",
+    "saveError": "Could not save the idea.",
+    "moveError": "Could not move the idea.",
+    "convertError": "Could not convert it. The idea is still here.",
+    "deleteError": "Could not delete the idea.",
+    "undoError": "Could not undo. Try again.",
+    "undoChanged": "It has changed since, so it was kept and the idea was not restored."
   }
 }

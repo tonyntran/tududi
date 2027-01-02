@@ -364,6 +364,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Project and area summary bars from earliest task start to latest task finish
     - `GET /api/roadmap` and which tasks, projects and goals count
 
+41. **[Ideas](docs/32-ideas.md)**
+    - A board with New, Exploring and Parked; add from the Add box, move by drag or buttons
+    - Make an idea a project or a task in one transaction, with Undo
+    - `/api/ideas`, `/api/idea` and the `ideas` table
+
 ---
 
 ## Project Overview

@@ -38,15 +38,16 @@ The **Inbox** is tududi's quick capture system - a temporary holding area where 
 
 ## How to Add Items to Inbox
 
-### The Add box (Inbox, Task, Note, Project)
+### The Add box (Inbox, Idea, Task, Note, Project)
 
-One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the blue **Add** button in the navbar (wide screens), and a sheet opened by the round **Add** button at the bottom of the screen (phones and tablets, hidden on the Inbox page and while editing a task or note). `Alt+Shift+T` and the sidebar's New > Task open it on **Task**. Every other entry point opens it on **Inbox**.
+One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the blue **Add** button in the navbar (wide screens), and a sheet opened by the round **Add** button at the bottom of the screen (phones and tablets, hidden on the Inbox page and while editing a task or note). `Alt+Shift+T` and the sidebar's New > Task open it on **Task**. On the [Ideas](32-ideas.md) page it opens on **Idea**. Every other entry point opens it on **Inbox**.
 
-**Add to.** A row of choices next to the Add button decides what the text becomes: Inbox, Task, Note or Project. Nothing is guessed. The selected choice is what gets created, and the box always starts on Inbox when it opens.
+**Add to.** A row of choices next to the Add button decides what the text becomes: Inbox, Idea, Task, Note or Project. Nothing is guessed. The selected choice is what gets created, and the box starts on Inbox when it opens, except on the Ideas page.
 
 | Add to | First line | Other lines | Also read from the first line |
 |--------|-----------|-------------|-------------------------------|
 | Inbox | kept exactly as typed | kept exactly as typed | applied later, when the item is converted |
+| Idea | title | details | nothing, it is plain text |
 | Task | title | notes | due date, recurrence, `@person`, `~Area`, `#tags`, `+Project` |
 | Note | title | body | `#tags`, `+Project` (a note has no due date, so date words stay in the title) |
 | Project | name | description | due date, `#tags`, `~Area` |

@@ -103,6 +103,7 @@ describe('SidebarNav link order and visibility', () => {
 
         expect(renderedLinks()).toEqual([
             'sidebar-nav-inbox',
+            'sidebar-nav-ideas',
             'sidebar-nav-today',
             'sidebar-nav-upcoming',
             'sidebar-nav-calendar',
@@ -132,6 +133,7 @@ describe('SidebarNav link order and visibility', () => {
 
     it.each([
         ['inbox', 'Inbox'],
+        ['ideas', 'Ideas'],
         ['today', 'Today'],
         ['allTasks', 'All Tasks'],
         ['upcomingTasks', 'Upcoming'],

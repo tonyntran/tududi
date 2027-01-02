@@ -23,6 +23,7 @@ export interface BackupData {
         tags: any[];
         notes: any[];
         inbox_items: any[];
+        ideas?: any[];
         views: any[];
         task_events?: any[];
     };
@@ -35,6 +36,7 @@ export interface ImportStats {
     tags: { created: number; skipped: number };
     notes: { created: number; skipped: number };
     inbox_items: { created: number; skipped: number };
+    ideas: { created: number; skipped: number };
     views: { created: number; skipped: number };
 }
 
@@ -56,6 +58,7 @@ export interface SavedBackup {
         tags: number;
         notes: number;
         inbox_items: number;
+        ideas?: number;
         views: number;
         accounts?: number;
     };

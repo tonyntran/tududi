@@ -319,6 +319,21 @@ describe('QuickCaptureInput files', () => {
         expect(screen.getByTestId('capture-add')).toHaveTextContent('Add');
     });
 
+    it('keeps the text and files and says why when an idea has files', async () => {
+        renderBox();
+        await paste([screenshot()]);
+        type('Podcast');
+        fireEvent.click(screen.getByTestId('capture-target-idea'));
+        expect(screen.getByTestId('capture-attach')).toBeDisabled();
+
+        await clickAdd();
+
+        expect(showErrorToast).toHaveBeenCalledWith(
+            expect.stringMatching(/^Ideas cannot hold files/)
+        );
+        expect(screen.getByTestId('capture-file')).toBeInTheDocument();
+    });
+
     it('refuses a file over the upload limit', async () => {
         renderBox();
         const big = new File([new Uint8Array(2 * 1024 * 1024)], 'big.zip', {

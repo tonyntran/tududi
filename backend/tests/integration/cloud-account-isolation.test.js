@@ -18,6 +18,7 @@ const {
     Area,
     BillingAccount,
     Goal,
+    Idea,
     InboxItem,
     Note,
     Person,
@@ -172,12 +173,28 @@ async function seedItems(user, marker) {
         source: 'web',
         user_id: user.id,
     });
+    const idea = await Idea.create({
+        title: `${marker} idea`,
+        user_id: user.id,
+    });
     const view = await View.create({
         name: `${marker} view`,
         user_id: user.id,
         search_query: marker,
     });
-    return { area, goal, project, task, note, tag, habit, person, inbox, view };
+    return {
+        area,
+        goal,
+        project,
+        task,
+        note,
+        tag,
+        habit,
+        person,
+        inbox,
+        idea,
+        view,
+    };
 }
 
 // The same item, read again, still has the name it was created with.
@@ -197,6 +214,7 @@ async function expectUntouched(items, marker) {
     expect((await InboxItem.findByPk(items.inbox.id))?.content).toBe(
         `${marker} inbox`
     );
+    expect((await Idea.findByPk(items.idea.id))?.title).toBe(`${marker} idea`);
     expect((await View.findByPk(items.view.id))?.name).toBe(`${marker} view`);
 }
 
@@ -225,6 +243,8 @@ const singleWrites = (items) => [
     ['put', `/api/habits/${items.habit.uid}`, { name: 'pwned' }],
     ['patch', `/api/people/${items.person.uid}`, { name: 'pwned' }],
     ['patch', `/api/inbox/${items.inbox.uid}`, { content: 'pwned' }],
+    ['patch', `/api/idea/${items.idea.uid}`, { title: 'pwned' }],
+    ['post', `/api/idea/${items.idea.uid}/convert`, { type: 'task' }],
     ['patch', `/api/views/${items.view.uid}`, { name: 'pwned' }],
     ['delete', `/api/areas/${items.area.uid}`],
     ['delete', `/api/goals/${items.goal.uid}`],
@@ -235,6 +255,7 @@ const singleWrites = (items) => [
     ['delete', `/api/habits/${items.habit.uid}`],
     ['delete', `/api/people/${items.person.uid}`],
     ['delete', `/api/inbox/${items.inbox.uid}`],
+    ['delete', `/api/idea/${items.idea.uid}`],
     ['delete', `/api/views/${items.view.uid}`],
 ];
 
@@ -251,6 +272,7 @@ const LISTS = [
     '/api/people',
     '/api/people/assignable',
     '/api/inbox',
+    '/api/ideas',
     '/api/views',
     '/api/everyone',
     '/api/shares/candidates',

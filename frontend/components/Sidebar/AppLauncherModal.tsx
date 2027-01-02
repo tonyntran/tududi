@@ -100,6 +100,15 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 gradient: 'from-sky-400 to-blue-600',
             },
             {
+                id: 'ideas',
+                group: 'links',
+                orderKey: 'ideas',
+                path: '/ideas',
+                title: t('sidebar.ideas', 'Ideas'),
+                Icon: LightBulbIcon,
+                gradient: 'from-amber-300 to-yellow-500',
+            },
+            {
                 id: 'today',
                 group: 'links',
                 orderKey: 'today',

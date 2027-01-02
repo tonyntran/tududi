@@ -99,7 +99,8 @@
         "telegramConnected": "Telegram pripojený",
         "telegramProblem": "Problém s pripojením k Telegramu",
         "collapseViews": "Zbaliť zoznam zobrazení",
-        "expandViews": "Rozbaliť zoznam zobrazení"
+        "expandViews": "Rozbaliť zoznam zobrazení",
+        "ideas": "Ideas"
     },
     "navigation": {
         "home": "Domov",
@@ -3086,7 +3087,14 @@
         "filesAttached_one": "Priložený 1 súbor.",
         "filesAttached_few": "Priložené {{count}} súbory.",
         "filesAttached_many": "Priložených {{count}} súborov.",
-        "filesAttached_other": "Priložených {{count}} súborov."
+        "filesAttached_other": "Priložených {{count}} súborov.",
+        "idea": "Idea",
+        "savedIdea": "Saved \"{{title}}\" to Ideas.",
+        "savedIdeas": "Saved {{total}} ideas to Ideas.",
+        "nounIdea": "idea",
+        "nounIdeaMany": "ideas",
+        "wordDetails": "details",
+        "ideaNoFiles": "Ideas cannot hold files. Remove them or add this to something else."
     },
     "attachments": {
         "limitReached": "Povolených je najviac 20 príloh"
@@ -3532,5 +3540,38 @@
         "legendGoal": "Cieľový dátum",
         "legendArea": "Súhrn oblasti",
         "legendProject": "Súhrn projektu"
+    },
+    "ideas": {
+        "title": "Ideas",
+        "add": "Add idea",
+        "columnsLabel": "Columns",
+        "columns": {
+            "new": "New",
+            "exploring": "Exploring",
+            "parked": "Parked"
+        },
+        "empty": "No ideas here.",
+        "options": "Options",
+        "optionsFor": "Options for {{title}}",
+        "makeProject": "Make it a project",
+        "makeTask": "Make it a task",
+        "moveTo": "Move to {{column}}",
+        "moved": "Moved \"{{title}}\" to {{column}}.",
+        "nowProject": "\"{{title}}\" is now a project.",
+        "nowTask": "\"{{title}}\" is now a task.",
+        "editIdea": "Edit idea",
+        "titleLabel": "Title",
+        "detailsLabel": "Details",
+        "titleRequired": "An idea needs a title.",
+        "deleteTitle": "Delete idea",
+        "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+        "deleted": "Idea deleted.",
+        "loadError": "Could not load your ideas.",
+        "saveError": "Could not save the idea.",
+        "moveError": "Could not move the idea.",
+        "convertError": "Could not convert it. The idea is still here.",
+        "deleteError": "Could not delete the idea.",
+        "undoError": "Could not undo. Try again.",
+        "undoChanged": "It has changed since, so it was kept and the idea was not restored."
     }
 }

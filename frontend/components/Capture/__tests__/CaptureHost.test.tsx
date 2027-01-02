@@ -99,6 +99,16 @@ describe('CaptureHost', () => {
         );
     });
 
+    it('opens on Idea from the phone button on the Ideas page', () => {
+        renderHost('/ideas');
+        fireEvent.click(screen.getByTestId('capture-phone-button'));
+
+        expect(screen.getByTestId('capture-target-idea')).toHaveAttribute(
+            'aria-checked',
+            'true'
+        );
+    });
+
     it('opens on Task when asked to, and starts from Inbox on the next open', () => {
         renderHost();
         act(() => openCapture('task'));

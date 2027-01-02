@@ -431,6 +431,7 @@ const backupModule = require('./modules/backup');
 const featureFlagsModule = require('./modules/feature-flags');
 const demoModule = require('./modules/demo');
 const habitsModule = require('./modules/habits');
+const ideasModule = require('./modules/ideas');
 const inboxModule = require('./modules/inbox');
 const notesModule = require('./modules/notes');
 const notificationsModule = require('./modules/notifications');
@@ -596,6 +597,7 @@ const registerApiRoutes = (basePath) => {
     app.use(basePath, tagsModule.routes);
     app.use(basePath, usersModule.routes);
     app.use(basePath, inboxModule.routes);
+    app.use(basePath, ideasModule.routes);
     app.use(basePath, urlModule.routes);
     app.use(basePath, telegramModule.routes);
     app.use(basePath, quotesModule.routes);

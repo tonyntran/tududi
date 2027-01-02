@@ -11,6 +11,7 @@ import {
     FlagIcon,
     FolderIcon,
     InboxIcon,
+    LightBulbIcon,
     ListBulletIcon,
     QueueListIcon,
     RectangleGroupIcon,
@@ -316,6 +317,11 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
 
     const linkRows: Row[] = [
         { id: 'inbox', label: t('sidebar.inbox', 'Inbox'), Icon: InboxIcon },
+        {
+            id: 'ideas',
+            label: t('sidebar.ideas', 'Ideas'),
+            Icon: LightBulbIcon,
+        },
         {
             id: 'today',
             label: t('sidebar.today', 'Today'),

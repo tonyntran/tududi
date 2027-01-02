@@ -12,6 +12,7 @@ const {
     Tag,
     Note,
     InboxItem,
+    Idea,
     TaskEvent,
     Action,
     Permission,
@@ -371,6 +372,7 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
         await Tag.destroy(byUser);
         await InboxItemAttachment.destroy(byUser);
         await InboxItem.destroy(byUser);
+        await Idea.destroy(byUser);
         await View.destroy(byUser);
         await Notification.destroy(byUser);
         await ApiToken.destroy(byUser);

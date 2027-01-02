@@ -1,6 +1,7 @@
 import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
+    resolveLinkOrder,
     resolveOrder,
     sortByOrder,
 } from '../sidebarLayout';
@@ -45,6 +46,24 @@ describe('resolveOrder', () => {
         expect(resolveOrder('notes', DEFAULT_SECTION_ORDER)).toEqual([
             ...DEFAULT_SECTION_ORDER,
         ]);
+    });
+});
+
+describe('resolveLinkOrder', () => {
+    it('puts Ideas right under Inbox in an order saved before it existed', () => {
+        expect(
+            resolveLinkOrder(['today', 'inbox', 'allTasks']).slice(0, 4)
+        ).toEqual(['today', 'inbox', 'ideas', 'allTasks']);
+    });
+
+    it('leaves Ideas where the user put it', () => {
+        expect(
+            resolveLinkOrder(['ideas', 'today', 'inbox']).slice(0, 3)
+        ).toEqual(['ideas', 'today', 'inbox']);
+    });
+
+    it('uses the default order when nothing was saved', () => {
+        expect(resolveLinkOrder(undefined)).toEqual([...DEFAULT_LINK_ORDER]);
     });
 });
 

@@ -252,6 +252,7 @@ Located in `/backend/modules/`, each follows consistent architecture:
 | **templates** | Project templates and the optional marketplace | Medium |
 | **habits** | Habit tracking | Medium |
 | **inbox** | Quick capture inbox | Low |
+| **ideas** | Ideas board, conversion to projects and tasks | Low |
 | **views** | Saved custom views | Low |
 | **search** | Universal search | Medium |
 | **reports** | GTD report (`/api/reports/gtd`) | Low |
@@ -298,6 +299,7 @@ Located in `/backend/modules/`, each follows consistent architecture:
 - **TaskEvents** - Audit log
 - **TaskAttachments** - File uploads
 - **InboxItems** - Quick capture
+- **Ideas** - Cards on the Ideas board
 - **Notifications** - User notifications
 - **Roles** - User role system
 - **Views** - Saved custom views

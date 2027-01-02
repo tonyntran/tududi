@@ -56,6 +56,7 @@ const USAGE_KINDS = {
     people: 'People',
     views: 'Views',
     inbox: 'Inbox',
+    ideas: 'Ideas',
 } as const;
 type UsageKind = keyof typeof USAGE_KINDS;
 

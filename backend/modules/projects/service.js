@@ -556,7 +556,7 @@ class ProjectsService {
     /**
      * Create a new project.
      */
-    async create(userId, data, userTimezone) {
+    async create(userId, data, userTimezone, { transaction } = {}) {
         await entitlements.assertCanCreate(userId, 'project');
         const {
             name,
@@ -612,7 +612,9 @@ class ProjectsService {
         };
         applyStart(projectData, data, userTimezone);
 
-        const project = await projectsRepository.create(projectData);
+        const project = await projectsRepository.create(projectData, {
+            transaction,
+        });
 
         try {
             await updateProjectTags(project, tagsData, userId);

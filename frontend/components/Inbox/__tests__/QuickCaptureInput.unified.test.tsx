@@ -7,6 +7,7 @@ import {
     resetCaptureSettingsCache,
     updateCaptureSettings,
 } from '../../../utils/captureSettings';
+import { createIdea, deleteIdea } from '../../../utils/ideasService';
 import { createNote, deleteNote } from '../../../utils/notesService';
 import {
     createProject,
@@ -66,6 +67,10 @@ jest.mock('../../../store/useStore', () => {
 
 jest.mock('../../../utils/tagsService', () => ({
     createTag: jest.fn(async (tag: { name: string }) => ({ id: 99, ...tag })),
+}));
+jest.mock('../../../utils/ideasService', () => ({
+    createIdea: jest.fn(),
+    deleteIdea: jest.fn(),
 }));
 jest.mock('../../../utils/notesService', () => ({
     createNote: jest.fn(),
@@ -146,6 +151,10 @@ describe('QuickCaptureInput unified capture', () => {
         (deleteInboxItemWithStore as jest.Mock)
             .mockReset()
             .mockResolvedValue(undefined);
+        (createIdea as jest.Mock)
+            .mockReset()
+            .mockResolvedValue({ uid: 'idea-1' });
+        (deleteIdea as jest.Mock).mockReset().mockResolvedValue(undefined);
         (createNote as jest.Mock)
             .mockReset()
             .mockResolvedValue({ uid: 'note-1' });
@@ -184,6 +193,37 @@ describe('QuickCaptureInput unified capture', () => {
         expect(screen.getByTestId('capture-status')).toHaveTextContent(
             'Removed. Nothing was saved.'
         );
+    });
+
+    it('saves an idea as plain text, with the first line as its title, and offers Undo', async () => {
+        renderBox();
+        chooseTarget('idea');
+        type('Podcast #home tomorrow\n+Website in the garage');
+        await clickAdd();
+
+        expect(createIdea).toHaveBeenCalledWith({
+            title: 'Podcast #home tomorrow',
+            details: '+Website in the garage',
+        });
+        expect(createInboxItemWithStore).not.toHaveBeenCalled();
+        expect(screen.getByTestId('capture-status')).toHaveTextContent(
+            'Saved "Podcast #home tomorrow" to Ideas.'
+        );
+
+        await act(async () => {
+            fireEvent.click(screen.getByTestId('capture-undo'));
+        });
+        expect(deleteIdea).toHaveBeenCalledWith('idea-1');
+    });
+
+    it('offers Idea right after Inbox', () => {
+        renderBox();
+        expect(
+            screen
+                .getAllByTestId(/^capture-target-/)
+                .map((el) => el.getAttribute('data-testid'))
+                .slice(0, 2)
+        ).toEqual(['capture-target-inbox', 'capture-target-idea']);
     });
 
     it('scrolls the coloured text along with a long note', () => {

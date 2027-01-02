@@ -17,6 +17,7 @@ const {
     Note,
     Tag,
     InboxItem,
+    Idea,
 } = require('../models');
 
 async function checkDatabaseStatus() {
@@ -44,6 +45,7 @@ async function checkDatabaseStatus() {
             { name: 'Notes', model: Note },
             { name: 'Tags', model: Tag },
             { name: 'Inbox Items', model: InboxItem },
+            { name: 'Ideas', model: Idea },
         ];
 
         for (const { name, model } of models) {

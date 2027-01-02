@@ -23,6 +23,7 @@ const {
     Tag,
     Note,
     InboxItem,
+    Idea,
     TaskEvent,
     View,
     Person,
@@ -156,6 +157,7 @@ async function exportOwnData(userId) {
         tags,
         notes,
         inboxItems,
+        ideas,
         taskEvents,
         views,
         people,
@@ -201,6 +203,7 @@ async function exportOwnData(userId) {
             where: { user_id: userId },
             include: [{ model: InboxItemAttachment, as: 'Attachments' }],
         }),
+        Idea.findAll({ where: { user_id: userId } }),
         TaskEvent.findAll({ where: { user_id: userId } }),
         View.findAll({ where: { user_id: userId } }),
         Person.findAll({ where: { user_id: userId } }),
@@ -335,6 +338,7 @@ async function exportOwnData(userId) {
             tags: tags.map(plain),
             notes: exportedNotes,
             inbox_items: exportedInboxItems,
+            ideas: ideas.map(plain),
             task_events: taskEvents.map(plain),
             views: views.map(plain),
             people: people.map((person) => ({
@@ -759,6 +763,7 @@ const IMPORT_STAT_KEYS = [
     'notes',
     'attachments',
     'inbox_items',
+    'ideas',
     'views',
 ];
 
@@ -1339,6 +1344,17 @@ async function importOwnData(
                 row.id,
                 'inbox'
             );
+        }
+
+        for (const idea of d.ideas || []) {
+            await upsertByUid(Idea, 'ideas', idea.uid, async () => ({
+                ...keptDates(idea),
+                title: idea.title,
+                details: idea.details,
+                status: idea.status,
+                converted_type: idea.converted_type,
+                converted_uid: idea.converted_uid,
+            }));
         }
 
         for (const view of d.views || []) {

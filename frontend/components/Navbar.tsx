@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { UserIcon, BoltIcon, InboxIcon } from '@heroicons/react/24/solid';
 import {
     EnvelopeIcon,
@@ -32,7 +32,11 @@ import {
 import { notifySwClearCache } from '../utils/swUtils';
 import { detachPushForLogout } from '../utils/pushService';
 import { resetSessionState } from '../utils/sessionReset';
-import { toggleCapture, useCaptureUi } from '../utils/captureUi';
+import {
+    captureTargetFor,
+    toggleCapture,
+    useCaptureUi,
+} from '../utils/captureUi';
 
 interface NavbarProps {
     isDarkMode: boolean;
@@ -70,6 +74,7 @@ const Navbar: React.FC<NavbarProps> = ({
     });
     const dropdownRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
+    const location = useLocation();
     const { open: captureOpen } = useCaptureUi();
     // Dispatch event when mobile search state changes
     useEffect(() => {
@@ -257,7 +262,9 @@ const Navbar: React.FC<NavbarProps> = ({
 
                     <button
                         type="button"
-                        onClick={() => toggleCapture('inbox')}
+                        onClick={() =>
+                            toggleCapture(captureTargetFor(location.pathname))
+                        }
                         aria-haspopup="dialog"
                         aria-expanded={captureOpen}
                         data-testid="capture-navbar-button"

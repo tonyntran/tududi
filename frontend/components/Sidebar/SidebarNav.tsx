@@ -5,6 +5,7 @@ import {
     Bars3BottomLeftIcon,
     CalendarDaysIcon,
     InboxIcon,
+    LightBulbIcon,
     ListBulletIcon,
     ClockIcon,
     CalendarIcon,
@@ -59,6 +60,12 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
             path: '/inbox',
             title: t('sidebar.inbox', 'Inbox'),
             icon: <InboxIcon className="h-[15px] w-[15px]" />,
+        },
+        {
+            id: 'ideas',
+            path: '/ideas',
+            title: t('sidebar.ideas', 'Ideas'),
+            icon: <LightBulbIcon className="h-[15px] w-[15px]" />,
         },
         {
             id: 'today',
@@ -127,6 +134,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
         }
         if (
             path === '/inbox' ||
+            path === '/ideas' ||
             path === '/calendar' ||
             path === '/everyone' ||
             path === '/roadmap'
